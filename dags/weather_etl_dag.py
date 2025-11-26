@@ -1,6 +1,15 @@
-from datetime import datetime
+from datetime import datetime, timedelta
+import requests
+
 from airflow.decorators import dag, task
 from airflow.utils.task_group import TaskGroup
+
+
+CITIES = {
+    "islamabad": {"lat": 33.6844, "lon": 73.0479},
+    "lahore": {"lat": 31.5204, "lon": 74.3587},
+    "karachi": {"lat": 24.8607, "lon": 67.0011},
+}
 
 
 @dag(
@@ -15,58 +24,105 @@ def weather_etl():
     # ----------------------
     # EXTRACT GROUP
     # ----------------------
-    with TaskGroup("extract_group"):
+    with TaskGroup("extract_group") as extract_group:
 
-        @task
-        def extract_city_1():
-            return "raw-data-city-1"
+        @task(
+            retries=3,
+            retry_delay=timedelta(seconds=10),
+            retry_exponential_backoff=True,
+        )
+        def extract_city(city_name: str, lat: float, lon: float):
+            """
+            Call Open-Meteo API for a single city.
+            Returns raw JSON for that city.
+            """
+            base_url = "https://api.open-meteo.com/v1/forecast"
+            params = {
+                "latitude": lat,
+                "longitude": lon,
+                "hourly": "temperature_2m",
+                "timezone": "auto",
+            }
 
-        @task
-        def extract_city_2():
-            return "raw-data-city-2"
+            try:
+                resp = requests.get(base_url, params=params, timeout=10)
+                resp.raise_for_status()
+                data = resp.json()
+            except Exception as e:
+                # Any error will cause task failure and trigger Airflow retry
+                raise RuntimeError(f"Failed to fetch data for {city_name}: {e}")
 
-        @task
-        def extract_city_3():
-            return "raw-data-city-3"
+            # Return both city name and data (for downstream transforms)
+            return {"city": city_name, "raw": data}
 
-        city1 = extract_city_1()
-        city2 = extract_city_2()
-        city3 = extract_city_3()
+        # Create one task per city
+        extracted = []
+        for name, coords in CITIES.items():
+            extracted.append(
+                extract_city.override(task_id=f"extract_{name}")(
+                    city_name=name, lat=coords["lat"], lon=coords["lon"]
+                )
+            )
 
     # ----------------------
-    # TRANSFORM GROUP
+    # TRANSFORM GROUP (placeholder for now)
     # ----------------------
-    with TaskGroup("transform_group"):
+    with TaskGroup("transform_group") as transform_group:
 
         @task
-        def transform_city(data):
-            return f"transformed-{data}"
+        def transform_city(payload: dict):
+            """
+            Convert temps C→F, add timestamp, compute daily stats.
+            """
+            city = payload["city"]
+            raw = payload["raw"]
 
-        t1 = transform_city(city1)
-        t2 = transform_city(city2)
-        t3 = transform_city(city3)
+            temps_c = raw["hourly"]["temperature_2m"]
+            timestamps = raw["hourly"]["time"]
+
+            # Convert to Fahrenheit
+            temps_f = [(c * 9/5) + 32 for c in temps_c]
+
+            # Compute stats
+            min_temp = min(temps_f)
+            max_temp = max(temps_f)
+            avg_temp = sum(temps_f) / len(temps_f)
+
+            processed = {
+                "city": city,
+                "timestamp": datetime.utcnow().isoformat(),
+                "hourly_f": temps_f,
+                "min_f": min_temp,
+                "max_f": max_temp,
+                "avg_f": avg_temp,
+            }
+
+            return processed
+
+        transformed = [transform_city(p) for p in extracted]
+
 
     # ----------------------
-    # LOAD GROUP
+    # LOAD GROUP (placeholder for now)
     # ----------------------
-    with TaskGroup("load_group"):
+    with TaskGroup("load_group") as load_group:
 
         @task
-        def load_to_db(data):
-            print(f"Loading into DB: {data}")
+        def load_to_db(payload: dict):
+            # TODO: implement real PostgreSQL insert + quality checks
+            print(f"Simulating load into DB for {payload['city']}")
+            return payload["city"]
 
-        l1 = load_to_db(t1)
-        l2 = load_to_db(t2)
-        l3 = load_to_db(t3)
+        loaded = [load_to_db(p) for p in transformed]
 
     # ----------------------
     # NOTIFY
     # ----------------------
     @task
-    def notify():
-        print("Weather ETL pipeline completed successfully.")
+    def notify(cities: list[str]):
+        print(f"Weather ETL pipeline completed successfully for: {', '.join(cities)}")
 
-    notify() << [l1, l2, l3]
+    notify(loaded)
 
 
 weather_etl()
