@@ -263,6 +263,4 @@ Your pipeline now satisfies **all assignment goals**:
 ✔ Completion notification
 
 ---
-```
 
-Just copy everything above (including the triple backticks at the start and end) and paste it into your `README.md` file. It's ready to go! 🚀
