@@ -720,3 +720,38 @@
 [2025-11-27T13:13:51.036+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:13:51.035+0000] {dag.py:3089} INFO - Sync 1 DAGs
 [2025-11-27T13:13:51.059+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:13:51.059+0000] {dag.py:3947} INFO - Setting next_dagrun for weather_etl_pipeline to 2025-11-27 00:00:00+00:00, run_after=2025-11-28 00:00:00+00:00
 [2025-11-27T13:13:51.090+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/weather_etl_dag.py took 0.154 seconds
+[2025-11-27T13:14:21.354+0000] {processor.py:161} INFO - Started process (PID=667) to work on /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:14:21.355+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/weather_etl_dag.py for tasks to queue
+[2025-11-27T13:14:21.357+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:14:21.357+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:14:21.391+0000] {processor.py:840} INFO - DAG(s) 'weather_etl_pipeline' retrieved from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:14:21.431+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:14:21.430+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-11-27T13:14:21.459+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:14:21.458+0000] {dag.py:3947} INFO - Setting next_dagrun for weather_etl_pipeline to 2025-11-27 00:00:00+00:00, run_after=2025-11-28 00:00:00+00:00
+[2025-11-27T13:14:21.484+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/weather_etl_dag.py took 0.136 seconds
+[2025-11-27T13:14:51.851+0000] {processor.py:161} INFO - Started process (PID=672) to work on /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:14:51.853+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/weather_etl_dag.py for tasks to queue
+[2025-11-27T13:14:51.856+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:14:51.855+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:14:51.912+0000] {processor.py:840} INFO - DAG(s) 'weather_etl_pipeline' retrieved from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:14:51.961+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:14:51.960+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-11-27T13:14:51.994+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:14:51.994+0000] {dag.py:3947} INFO - Setting next_dagrun for weather_etl_pipeline to 2025-11-27 00:00:00+00:00, run_after=2025-11-28 00:00:00+00:00
+[2025-11-27T13:14:52.020+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/weather_etl_dag.py took 0.177 seconds
+[2025-11-27T13:15:22.276+0000] {processor.py:161} INFO - Started process (PID=677) to work on /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:15:22.279+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/weather_etl_dag.py for tasks to queue
+[2025-11-27T13:15:22.282+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:15:22.282+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:15:22.352+0000] {processor.py:840} INFO - DAG(s) 'weather_etl_pipeline' retrieved from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:15:22.399+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:15:22.399+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-11-27T13:15:22.423+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:15:22.423+0000] {dag.py:3947} INFO - Setting next_dagrun for weather_etl_pipeline to 2025-11-27 00:00:00+00:00, run_after=2025-11-28 00:00:00+00:00
+[2025-11-27T13:15:22.449+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/weather_etl_dag.py took 0.185 seconds
+[2025-11-27T13:15:52.884+0000] {processor.py:161} INFO - Started process (PID=682) to work on /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:15:52.886+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/weather_etl_dag.py for tasks to queue
+[2025-11-27T13:15:52.890+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:15:52.889+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:15:52.943+0000] {processor.py:840} INFO - DAG(s) 'weather_etl_pipeline' retrieved from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:15:52.982+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:15:52.982+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-11-27T13:15:53.042+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:15:53.041+0000] {dag.py:3947} INFO - Setting next_dagrun for weather_etl_pipeline to 2025-11-27 00:00:00+00:00, run_after=2025-11-28 00:00:00+00:00
+[2025-11-27T13:15:53.101+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/weather_etl_dag.py took 0.226 seconds
+[2025-11-27T13:16:23.300+0000] {processor.py:161} INFO - Started process (PID=687) to work on /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:16:23.301+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/weather_etl_dag.py for tasks to queue
+[2025-11-27T13:16:23.304+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:16:23.304+0000] {dagbag.py:545} INFO - Filling up the DagBag from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:16:23.365+0000] {processor.py:840} INFO - DAG(s) 'weather_etl_pipeline' retrieved from /opt/airflow/dags/weather_etl_dag.py
+[2025-11-27T13:16:23.412+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:16:23.412+0000] {dag.py:3089} INFO - Sync 1 DAGs
+[2025-11-27T13:16:23.442+0000] {logging_mixin.py:188} INFO - [2025-11-27T13:16:23.442+0000] {dag.py:3947} INFO - Setting next_dagrun for weather_etl_pipeline to 2025-11-27 00:00:00+00:00, run_after=2025-11-28 00:00:00+00:00
+[2025-11-27T13:16:23.470+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/weather_etl_dag.py took 0.179 seconds
