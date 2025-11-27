@@ -1,0 +1,101 @@
+[2025-11-27T12:21:20.018+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-11-27T12:21:20.076+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T12:21:20.090+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T12:21:20.091+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-11-27T12:21:20.110+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): load_group.load_to_db> on 2025-11-26 00:00:00+00:00
+[2025-11-27T12:21:20.117+0000] {standard_task_runner.py:64} INFO - Started process 188 to run task
+[2025-11-27T12:21:20.122+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_etl_pipeline', 'load_group.load_to_db', 'scheduled__2025-11-26T00:00:00+00:00', '--job-id', '84', '--raw', '--subdir', 'DAGS_FOLDER/weather_etl_dag.py', '--cfg-path', '/tmp/tmpho_vs2ss']
+[2025-11-27T12:21:20.126+0000] {standard_task_runner.py:91} INFO - Job 84: Subtask load_group.load_to_db
+[2025-11-27T12:21:20.241+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_etl_pipeline.load_group.load_to_db scheduled__2025-11-26T00:00:00+00:00 [running]> on host bf86df17c921
+[2025-11-27T12:21:20.408+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_etl_pipeline' AIRFLOW_CTX_TASK_ID='load_group.load_to_db' AIRFLOW_CTX_EXECUTION_DATE='2025-11-26T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-11-26T00:00:00+00:00'
+[2025-11-27T12:21:20.410+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-11-27T12:21:20.412+0000] {logging_mixin.py:188} INFO - Simulating load into DB for islamabad
+[2025-11-27T12:21:20.413+0000] {python.py:237} INFO - Done. Returned value was: islamabad
+[2025-11-27T12:21:20.414+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-11-27T12:21:20.452+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=weather_etl_pipeline, task_id=load_group.load_to_db, run_id=scheduled__2025-11-26T00:00:00+00:00, execution_date=20251126T000000, start_date=20251127T122120, end_date=20251127T122120
+[2025-11-27T12:21:20.495+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-11-27T12:21:20.529+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-11-27T12:21:20.532+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2025-11-27T12:32:43.013+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-11-27T12:32:43.081+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T12:32:43.097+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T12:32:43.099+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-11-27T12:32:43.123+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): load_group.load_to_db> on 2025-11-26 00:00:00+00:00
+[2025-11-27T12:32:43.135+0000] {standard_task_runner.py:64} INFO - Started process 240 to run task
+[2025-11-27T12:32:43.142+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_etl_pipeline', 'load_group.load_to_db', 'scheduled__2025-11-26T00:00:00+00:00', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/weather_etl_dag.py', '--cfg-path', '/tmp/tmpq429np2x']
+[2025-11-27T12:32:43.147+0000] {standard_task_runner.py:91} INFO - Job 16: Subtask load_group.load_to_db
+[2025-11-27T12:32:43.285+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_etl_pipeline.load_group.load_to_db scheduled__2025-11-26T00:00:00+00:00 [running]> on host b057d64e40d8
+[2025-11-27T12:32:43.529+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_etl_pipeline' AIRFLOW_CTX_TASK_ID='load_group.load_to_db' AIRFLOW_CTX_EXECUTION_DATE='2025-11-26T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-11-26T00:00:00+00:00'
+[2025-11-27T12:32:43.531+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-11-27T12:32:43.569+0000] {base.py:84} INFO - Using connection ID 'weather_postgres' for task execution.
+[2025-11-27T12:32:43.586+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-11-27T12:32:43.588+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/weather_etl_dag.py", line 137, in load_to_db
+    conn = hook.get_conn()
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/providers/postgres/hooks/postgres.py", line 175, in get_conn
+    self.conn = psycopg2.connect(**conn_args)
+  File "/home/airflow/.local/lib/python3.9/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+psycopg2.OperationalError: connection to server at "weather-db" (172.21.0.2), port 5432 failed: FATAL:  database "weather-db" does not exist
+
+[2025-11-27T12:32:43.632+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=weather_etl_pipeline, task_id=load_group.load_to_db, run_id=scheduled__2025-11-26T00:00:00+00:00, execution_date=20251126T000000, start_date=20251127T123243, end_date=20251127T123243
+[2025-11-27T12:32:43.664+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 16 for task load_group.load_to_db (connection to server at "weather-db" (172.21.0.2), port 5432 failed: FATAL:  database "weather-db" does not exist
+; 240)
+[2025-11-27T12:32:43.690+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-11-27T12:32:43.717+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2025-11-27T12:34:49.392+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-11-27T12:34:49.466+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T12:34:49.483+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T12:34:49.485+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-11-27T12:34:49.507+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): load_group.load_to_db> on 2025-11-26 00:00:00+00:00
+[2025-11-27T12:34:49.515+0000] {standard_task_runner.py:64} INFO - Started process 206 to run task
+[2025-11-27T12:34:49.528+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_etl_pipeline', 'load_group.load_to_db', 'scheduled__2025-11-26T00:00:00+00:00', '--job-id', '18', '--raw', '--subdir', 'DAGS_FOLDER/weather_etl_dag.py', '--cfg-path', '/tmp/tmpbtcbkmug']
+[2025-11-27T12:34:49.532+0000] {standard_task_runner.py:91} INFO - Job 18: Subtask load_group.load_to_db
+[2025-11-27T12:34:49.698+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_etl_pipeline.load_group.load_to_db scheduled__2025-11-26T00:00:00+00:00 [running]> on host 0c83ffe67875
+[2025-11-27T12:34:49.941+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_etl_pipeline' AIRFLOW_CTX_TASK_ID='load_group.load_to_db' AIRFLOW_CTX_EXECUTION_DATE='2025-11-26T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-11-26T00:00:00+00:00'
+[2025-11-27T12:34:49.943+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-11-27T12:34:49.975+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-11-27T12:34:49.996+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/weather_etl_dag.py", line 137, in load_to_db
+    conn = hook.get_conn()
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/providers/postgres/hooks/postgres.py", line 145, in get_conn
+    conn = deepcopy(self.connection or self.get_connection(conn_id))
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/hooks/base.py", line 83, in get_connection
+    conn = Connection.get_connection_from_secrets(conn_id)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/connection.py", line 519, in get_connection_from_secrets
+    raise AirflowNotFoundException(f"The conn_id `{conn_id}` isn't defined")
+airflow.exceptions.AirflowNotFoundException: The conn_id `weather_postgres` isn't defined
+[2025-11-27T12:34:50.014+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=weather_etl_pipeline, task_id=load_group.load_to_db, run_id=scheduled__2025-11-26T00:00:00+00:00, execution_date=20251126T000000, start_date=20251127T123449, end_date=20251127T123450
+[2025-11-27T12:34:50.053+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 18 for task load_group.load_to_db (The conn_id `weather_postgres` isn't defined; 206)
+[2025-11-27T12:34:50.077+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-11-27T12:34:50.121+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
