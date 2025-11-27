@@ -1,0 +1,43 @@
+[2025-11-27T12:57:16.035+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-11-27T12:57:16.119+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db__1 scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T12:57:16.140+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db__1 scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T12:57:16.143+0000] {taskinstance.py:2306} INFO - Starting attempt 3 of 3
+[2025-11-27T12:57:16.177+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): load_group.load_to_db__1> on 2025-11-26 00:00:00+00:00
+[2025-11-27T12:57:16.190+0000] {standard_task_runner.py:64} INFO - Started process 469 to run task
+[2025-11-27T12:57:16.214+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_etl_pipeline', 'load_group.load_to_db__1', 'scheduled__2025-11-26T00:00:00+00:00', '--job-id', '38', '--raw', '--subdir', 'DAGS_FOLDER/weather_etl_dag.py', '--cfg-path', '/tmp/tmp8kalfvvo']
+[2025-11-27T12:57:16.222+0000] {standard_task_runner.py:91} INFO - Job 38: Subtask load_group.load_to_db__1
+[2025-11-27T12:57:16.455+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_etl_pipeline.load_group.load_to_db__1 scheduled__2025-11-26T00:00:00+00:00 [running]> on host 0c83ffe67875
+[2025-11-27T12:57:16.909+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_etl_pipeline' AIRFLOW_CTX_TASK_ID='load_group.load_to_db__1' AIRFLOW_CTX_EXECUTION_DATE='2025-11-26T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-11-26T00:00:00+00:00'
+[2025-11-27T12:57:16.919+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-11-27T12:57:16.989+0000] {base.py:84} INFO - Using connection ID 'weather_postgres' for task execution.
+[2025-11-27T12:57:17.048+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-11-27T12:57:17.052+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/decorators/base.py", line 265, in execute
+    return_value = super().execute(context)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/weather_etl_dag.py", line 145, in load_to_db
+    cursor.execute(insert_query, (city, timestamp, min_f, max_f, avg_f))
+psycopg2.errors.UndefinedTable: relation "weather_data" does not exist
+LINE 2:                 INSERT INTO weather_data (city, timestamp_ut...
+                                    ^
+
+[2025-11-27T12:57:17.121+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=weather_etl_pipeline, task_id=load_group.load_to_db__1, run_id=scheduled__2025-11-26T00:00:00+00:00, execution_date=20251126T000000, start_date=20251127T125716, end_date=20251127T125717
+[2025-11-27T12:57:17.152+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 38 for task load_group.load_to_db__1 (relation "weather_data" does not exist
+LINE 2:                 INSERT INTO weather_data (city, timestamp_ut...
+                                    ^
+; 469)
+[2025-11-27T12:57:17.195+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 1
+[2025-11-27T12:57:17.305+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-11-27T12:57:17.345+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

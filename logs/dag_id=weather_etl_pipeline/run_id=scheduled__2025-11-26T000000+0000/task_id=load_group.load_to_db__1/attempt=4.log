@@ -1,0 +1,18 @@
+[2025-11-27T13:00:21.430+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-11-27T13:00:21.535+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db__1 scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T13:00:21.572+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_etl_pipeline.load_group.load_to_db__1 scheduled__2025-11-26T00:00:00+00:00 [queued]>
+[2025-11-27T13:00:21.574+0000] {taskinstance.py:2306} INFO - Starting attempt 4 of 4
+[2025-11-27T13:00:21.606+0000] {taskinstance.py:2330} INFO - Executing <Task(_PythonDecoratedOperator): load_group.load_to_db__1> on 2025-11-26 00:00:00+00:00
+[2025-11-27T13:00:21.618+0000] {standard_task_runner.py:64} INFO - Started process 524 to run task
+[2025-11-27T13:00:21.631+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_etl_pipeline', 'load_group.load_to_db__1', 'scheduled__2025-11-26T00:00:00+00:00', '--job-id', '49', '--raw', '--subdir', 'DAGS_FOLDER/weather_etl_dag.py', '--cfg-path', '/tmp/tmp_790l7nv']
+[2025-11-27T13:00:21.645+0000] {standard_task_runner.py:91} INFO - Job 49: Subtask load_group.load_to_db__1
+[2025-11-27T13:00:21.839+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_etl_pipeline.load_group.load_to_db__1 scheduled__2025-11-26T00:00:00+00:00 [running]> on host 0c83ffe67875
+[2025-11-27T13:00:22.146+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_etl_pipeline' AIRFLOW_CTX_TASK_ID='load_group.load_to_db__1' AIRFLOW_CTX_EXECUTION_DATE='2025-11-26T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='4' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-11-26T00:00:00+00:00'
+[2025-11-27T13:00:22.150+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-11-27T13:00:22.210+0000] {base.py:84} INFO - Using connection ID 'weather_postgres' for task execution.
+[2025-11-27T13:00:22.237+0000] {python.py:237} INFO - Done. Returned value was: Inserted weather row for lahore
+[2025-11-27T13:00:22.241+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-11-27T13:00:22.334+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=weather_etl_pipeline, task_id=load_group.load_to_db__1, run_id=scheduled__2025-11-26T00:00:00+00:00, execution_date=20251126T000000, start_date=20251127T130021, end_date=20251127T130022
+[2025-11-27T13:00:22.441+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-11-27T13:00:22.509+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-11-27T13:00:22.513+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

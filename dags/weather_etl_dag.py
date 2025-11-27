@@ -103,17 +103,53 @@ def weather_etl():
 
 
     # ----------------------
-    # LOAD GROUP (placeholder for now)
+    # LOAD GROUP
     # ----------------------
+    from airflow.providers.postgres.hooks.postgres import PostgresHook
+
     with TaskGroup("load_group") as load_group:
 
         @task
         def load_to_db(payload: dict):
-            # TODO: implement real PostgreSQL insert + quality checks
-            print(f"Simulating load into DB for {payload['city']}")
-            return payload["city"]
+            """
+            Inserts transformed data into PostgreSQL with quality checks.
+            """
+            city = payload["city"]
+            timestamp = payload["timestamp"]
+            min_f = payload["min_f"]
+            max_f = payload["max_f"]
+            avg_f = payload["avg_f"]
+
+            # -----------------------
+            # Data Quality Checks
+            # -----------------------
+            if min_f is None or max_f is None or avg_f is None:
+                raise ValueError(f"Null temperature values for {city}")
+
+            # Fahrenheit should be between -100F and +150F realistically
+            if not (-100 <= min_f <= 150):
+                raise ValueError(f"Unrealistic temp for {city} (min {min_f})")
+            if not (-100 <= max_f <= 150):
+                raise ValueError(f"Unrealistic temp for {city} (max {max_f})")
+
+            # Connect to PostgreSQL
+            hook = PostgresHook(postgres_conn_id="weather_postgres")
+            conn = hook.get_conn()
+            cursor = conn.cursor()
+
+            insert_query = """
+                INSERT INTO weather_data (city, timestamp_utc, min_temp_f, max_temp_f, avg_temp_f)
+                VALUES (%s, %s, %s, %s, %s)
+            """
+
+            cursor.execute(insert_query, (city, timestamp, min_f, max_f, avg_f))
+            conn.commit()
+            cursor.close()
+
+            return f"Inserted weather row for {city}"
 
         loaded = [load_to_db(p) for p in transformed]
+
 
     # ----------------------
     # NOTIFY
